@@ -124,6 +124,7 @@ class CrmServiceProvider extends ServiceProvider
         ) {
             PlatformCore::registerModule([
                 'key'        => 'crm',
+                'maturity'   => 'beta',
                 'title'      => 'CRM',
                 'group'      => 'sales',
                 'routing'    => config('crm.routing'),
