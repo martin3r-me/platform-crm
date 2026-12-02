@@ -75,6 +75,11 @@ class UpdateCompanyTool implements ToolContract
                     'type' => 'integer',
                     'description' => 'Optional: Neuer Company-Typ-ID (Partner / Großhändler / Endkunde). Nutze "crm.lookups.GET".'
                 ],
+                'segment_ids' => [
+                    'type' => 'array',
+                    'items' => ['type' => 'integer'],
+                    'description' => 'Optional: IDs der Segmente (Branche/Markt, Mehrfachzuordnung). Nutze "crm.lookups.GET". Die Liste ersetzt die bisherigen Segmente ([] leert).'
+                ],
                 'country_id' => [
                     'type' => 'integer',
                     'description' => 'Optional: Neue Länder-ID.'
@@ -166,6 +171,11 @@ class UpdateCompanyTool implements ToolContract
                 $company->update($updateData);
             }
 
+            if (array_key_exists('segment_ids', $arguments) && is_array($arguments['segment_ids'])) {
+                $segmentIds = \Platform\Crm\Models\CrmSegment::whereIn('id', array_filter($arguments['segment_ids']))->pluck('id')->all();
+                $company->segments()->sync($segmentIds);
+            }
+
             // Aktualisierte Company laden
             $company->refresh();
             $company->load(['industry', 'legalForm', 'contactStatus', 'companyType', 'country', 'createdByUser', 'ownedByUser']);
@@ -182,6 +192,7 @@ class UpdateCompanyTool implements ToolContract
                 'legal_form' => $company->legalForm?->name,
                 'contact_status' => $company->contactStatus?->name,
                 'company_type' => $company->companyType?->name,
+                'segments' => $company->segments()->pluck('name')->all(),
                 'country' => $company->country?->name,
                 'is_active' => $company->is_active,
                 'owned_by' => $company->ownedByUser?->name,

@@ -77,6 +77,11 @@ class CreateCompanyTool implements ToolContract, ToolMetadataContract
                     'type' => 'integer',
                     'description' => 'Optional: ID des Company-Typs (Partner / Großhändler / Endkunde). Nutze "crm.lookups.GET" um verfügbare Typen zu sehen.'
                 ],
+                'segment_ids' => [
+                    'type' => 'array',
+                    'items' => ['type' => 'integer'],
+                    'description' => 'Optional: IDs der Segmente (Branche/Markt, Mehrfachzuordnung). Nutze "crm.lookups.GET".'
+                ],
                 'country_id' => [
                     'type' => 'integer',
                     'description' => 'Optional: ID des Landes. Frage nach, wenn der Nutzer ein Land angibt.'
@@ -190,6 +195,11 @@ class CreateCompanyTool implements ToolContract, ToolMetadataContract
                 'is_active' => $arguments['is_active'] ?? true,
             ]);
 
+            if (!empty($arguments['segment_ids']) && is_array($arguments['segment_ids'])) {
+                $segmentIds = \Platform\Crm\Models\CrmSegment::whereIn('id', array_filter($arguments['segment_ids']))->pluck('id')->all();
+                $company->segments()->sync($segmentIds);
+            }
+
             // Beziehungen laden
             $company->load(['industry', 'legalForm', 'contactStatus', 'companyType', 'country', 'createdByUser', 'ownedByUser']);
 
@@ -205,6 +215,7 @@ class CreateCompanyTool implements ToolContract, ToolMetadataContract
                 'legal_form' => $company->legalForm?->name,
                 'contact_status' => $company->contactStatus?->name,
                 'company_type' => $company->companyType?->name,
+                'segments' => $company->segments()->pluck('name')->all(),
                 'country' => $company->country?->name,
                 'is_active' => $company->is_active,
                 'created_by' => $company->createdByUser?->name,

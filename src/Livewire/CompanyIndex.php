@@ -44,6 +44,7 @@ class CompanyIndex extends Component
     public $contact_status_id = '';
     public $company_type_id = '';
     public $country_id = '';
+    public array $selectedSegmentIds = [];
 
     // Quick-create: optional primary email + phone
     public string $primary_email = '';
@@ -185,6 +186,8 @@ class CompanyIndex extends Component
             'contact_status_id' => 'required|exists:crm_contact_statuses,id',
             'company_type_id' => 'nullable|exists:crm_company_types,id',
             'country_id' => 'nullable|exists:crm_countries,id',
+            'selectedSegmentIds' => 'array',
+            'selectedSegmentIds.*' => 'integer|exists:crm_segments,id',
             'primary_email' => 'nullable|email|max:255',
             'primary_phone' => 'nullable|string|max:255',
         ]);
@@ -207,6 +210,10 @@ class CompanyIndex extends Component
             'team_id' => $this->getTeamId(),
             'created_by_user_id' => auth()->id(),
         ]);
+
+        if (! empty($this->selectedSegmentIds)) {
+            $company->segments()->sync($this->selectedSegmentIds);
+        }
 
         if (trim($this->primary_email) !== '') {
             $company->emailAddresses()->create([
@@ -263,6 +270,7 @@ class CompanyIndex extends Component
         return view('crm::livewire.company-index', [
             'contactStatuses' => CrmContactStatus::active()->get(),
             'companyTypes' => CrmCompanyType::active()->get(),
+            'allSegments' => \Platform\Crm\Models\CrmSegment::active()->orderBy('name')->get(),
             'industries' => CrmIndustry::active()->get(),
             'legalForms' => CrmLegalForm::active()->get(),
             'countries' => CrmCountry::active()->get(),
@@ -292,7 +300,7 @@ class CompanyIndex extends Component
         $this->reset([
             'name', 'legal_name', 'trading_name', 'registration_number',
             'tax_number', 'vat_number', 'website', 'description', 'notes',
-            'industry_id', 'legal_form_id', 'contact_status_id', 'company_type_id', 'country_id',
+            'industry_id', 'legal_form_id', 'contact_status_id', 'company_type_id', 'country_id', 'selectedSegmentIds',
             'primary_email', 'primary_phone',
         ]);
     }
