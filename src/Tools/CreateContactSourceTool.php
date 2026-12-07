@@ -99,6 +99,7 @@ class CreateContactSourceTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'lookup', 'contact_source', 'create'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

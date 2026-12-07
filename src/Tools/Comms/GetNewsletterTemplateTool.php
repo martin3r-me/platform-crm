@@ -80,6 +80,26 @@ class GetNewsletterTemplateTool implements ToolContract, ToolMetadataContract
             'category' => 'read',
             'tags' => ['crm', 'newsletter', 'template', 'detail'],
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Detail einer Newsletter-Vorlage.',
+                'properties' => [
+                    'id' => ['type' => 'integer', 'description' => 'Template-ID.'],
+                    'uuid' => ['type' => ['string', 'null'], 'description' => 'UUID der Vorlage.'],
+                    'name' => ['type' => ['string', 'null'], 'description' => 'Name der Vorlage.'],
+                    'description' => ['type' => ['string', 'null'], 'description' => 'Beschreibung.'],
+                    'category' => ['type' => ['string', 'null'], 'description' => 'Kategorie.'],
+                    'is_active' => ['type' => 'boolean', 'description' => 'Aktiv?'],
+                    'default_subject' => ['type' => ['string', 'null'], 'description' => 'Standard-Betreff.'],
+                    'default_preheader' => ['type' => ['string', 'null'], 'description' => 'Standard-Preheader.'],
+                    'html_body' => ['type' => ['string', 'null'], 'description' => 'HTML-Inhalt der Vorlage.'],
+                    'text_body' => ['type' => ['string', 'null'], 'description' => 'Text-Inhalt der Vorlage.'],
+                    'sort_order' => ['type' => ['integer', 'null'], 'description' => 'Sortierreihenfolge.'],
+                    'created_by' => ['type' => ['string', 'null'], 'description' => 'Name des erstellenden Users.'],
+                    'created_at' => ['type' => 'string', 'description' => 'Erstellzeitpunkt (ISO 8601).'],
+                    'updated_at' => ['type' => 'string', 'description' => 'Letzte Änderung (ISO 8601).'],
+                ],
+            ],
         ];
     }
 }

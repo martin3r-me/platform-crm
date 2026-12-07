@@ -182,6 +182,7 @@ class CreateContactRelationTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'medium',
             'idempotent' => false,
+            'dry_run' => 'transactional',
         ];
     }
 }

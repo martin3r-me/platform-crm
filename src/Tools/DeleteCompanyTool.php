@@ -3,6 +3,7 @@
 namespace Platform\Crm\Tools;
 
 use Platform\Core\Contracts\ToolContract;
+use Platform\Core\Contracts\ToolMetadataContract;
 use Platform\Core\Contracts\ToolContext;
 use Platform\Core\Contracts\ToolResult;
 use Platform\Core\Tools\Concerns\HasStandardizedWriteOperations;
@@ -13,7 +14,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 /**
  * Tool zum Löschen von Companies im CRM-Modul
  */
-class DeleteCompanyTool implements ToolContract
+class DeleteCompanyTool implements ToolContract, ToolMetadataContract
 {
     use HasStandardizedWriteOperations;
 
@@ -93,6 +94,17 @@ class DeleteCompanyTool implements ToolContract
         } catch (\Throwable $e) {
             return ToolResult::error('EXECUTION_ERROR', 'Fehler beim Löschen der Company: ' . $e->getMessage());
         }
+    }
+
+    public function getMetadata(): array
+    {
+        return [
+            'read_only' => false,
+            'category' => 'action',
+            'tags' => ['crm', 'company', 'delete'],
+            'risk_level' => 'write',
+            'dry_run' => 'transactional',
+        ];
     }
 }
 

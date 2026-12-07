@@ -155,6 +155,40 @@ class ListCompaniesTool implements ToolContract, ToolMetadataContract
             'category' => 'read',
             'tags' => ['crm', 'company', 'list'],
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Liste von CRM-Companies (policy-gefiltert) mit Pagination und Team-Bezug.',
+                'properties' => [
+                    'companies' => ['type' => 'array', 'description' => 'Gefundene Companies (nur sichtbare).', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer'],
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => ['string', 'null']],
+                        'legal_name' => ['type' => ['string', 'null']],
+                        'trading_name' => ['type' => ['string', 'null']],
+                        'website' => ['type' => ['string', 'null']],
+                        'description' => ['type' => ['string', 'null']],
+                        'industry' => ['type' => ['string', 'null'], 'description' => 'Branchen-Name (aufgelöst).'],
+                        'legal_form' => ['type' => ['string', 'null']],
+                        'contact_status' => ['type' => ['string', 'null']],
+                        'company_type' => ['type' => ['string', 'null']],
+                        'country' => ['type' => ['string', 'null']],
+                        'is_active' => ['type' => 'boolean'],
+                        'created_by' => ['type' => ['string', 'null'], 'description' => 'Name des Erstellers.'],
+                        'owned_by' => ['type' => ['string', 'null'], 'description' => 'Name des Besitzers.'],
+                        'created_at' => ['type' => 'string', 'description' => 'ISO-8601.'],
+                        'updated_at' => ['type' => 'string', 'description' => 'ISO-8601.'],
+                    ]]],
+                    'pagination' => ['type' => 'object', 'description' => 'Pagination-Infos.', 'properties' => [
+                        'limit' => ['type' => 'integer'],
+                        'offset' => ['type' => 'integer'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl vor limit/offset (vor Policy-Filter).'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl vor Policy-Filter.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Einträge verfügbar?'],
+                    ]],
+                    'team_id' => ['type' => 'integer', 'description' => 'Verwendetes (Root-)Team.'],
+                    'message' => ['type' => 'string', 'description' => 'Menschenlesbare Zusammenfassung.'],
+                ],
+            ],
         ];
     }
 }

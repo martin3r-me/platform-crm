@@ -192,6 +192,32 @@ class SearchWhatsAppMessagesTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Volltext-Suchergebnisse über WhatsApp-Nachrichten mit Pagination.',
+                'properties' => [
+                    'query' => ['type' => 'string', 'description' => 'Verwendeter Suchbegriff.'],
+                    'results' => ['type' => 'array', 'description' => 'Treffer. Feld sent_by nur bei outbound mit User.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Nachrichten-ID.'],
+                        'thread_id' => ['type' => 'integer', 'description' => 'WhatsApp-Thread-ID.'],
+                        'conversation_thread_id' => ['type' => ['integer', 'null'], 'description' => 'Pseudo-Thread-ID oder null.'],
+                        'remote_phone_number' => ['type' => ['string', 'null'], 'description' => 'Telefonnummer des Threads.'],
+                        'direction' => ['type' => ['string', 'null'], 'description' => '"inbound"/"outbound".'],
+                        'body' => ['type' => ['string', 'null'], 'description' => 'Nachrichtentext.'],
+                        'message_type' => ['type' => ['string', 'null'], 'description' => 'Nachrichtentyp.'],
+                        'status' => ['type' => ['string', 'null'], 'description' => 'Status.'],
+                        'created_at' => ['type' => ['string', 'null'], 'description' => 'Erstellt (ISO 8601).'],
+                        'sent_by' => ['type' => 'string', 'description' => 'Nur bei outbound mit User: Name oder E-Mail des Senders.'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl zurückgegebener Treffer (dieser Seite).'],
+                    'pagination' => ['type' => 'object', 'description' => 'Pagination (offset-basiert).', 'properties' => [
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl passender Nachrichten.'],
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit (max. 200).'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Treffer vorhanden?'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

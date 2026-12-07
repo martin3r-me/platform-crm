@@ -107,6 +107,32 @@ class ListNewsletterTemplatesTool implements ToolContract, ToolMetadataContract
             'category' => 'read',
             'tags' => ['crm', 'newsletter', 'template', 'list'],
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Liste der Newsletter-Vorlagen mit Pagination.',
+                'properties' => [
+                    'templates' => ['type' => 'array', 'description' => 'Gefundene Vorlagen.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Template-ID.'],
+                        'uuid' => ['type' => ['string', 'null'], 'description' => 'UUID.'],
+                        'name' => ['type' => ['string', 'null'], 'description' => 'Name.'],
+                        'description' => ['type' => ['string', 'null'], 'description' => 'Beschreibung.'],
+                        'category' => ['type' => ['string', 'null'], 'description' => 'Kategorie.'],
+                        'is_active' => ['type' => 'boolean', 'description' => 'Aktiv?'],
+                        'default_subject' => ['type' => ['string', 'null'], 'description' => 'Standard-Betreff.'],
+                        'created_by' => ['type' => ['string', 'null'], 'description' => 'Name des erstellenden Users.'],
+                        'created_at' => ['type' => 'string', 'description' => 'Erstellzeitpunkt (ISO 8601).'],
+                    ]]],
+                    'pagination' => ['type' => 'object', 'description' => 'Standard-Pagination.', 'properties' => [
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit.'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl passender Datensätze.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl auf dieser Seite.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Seiten vorhanden?'],
+                    ]],
+                    'team_id' => ['type' => 'integer', 'description' => 'Aufgelöste Root-Team-ID.'],
+                    'message' => ['type' => 'string', 'description' => 'Zusammenfassung (z.B. "3 Vorlagen gefunden.").'],
+                ],
+            ],
         ];
     }
 }

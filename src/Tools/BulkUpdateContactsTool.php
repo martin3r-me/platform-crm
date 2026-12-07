@@ -190,6 +190,7 @@ class BulkUpdateContactsTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'contact', 'bulk', 'update'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

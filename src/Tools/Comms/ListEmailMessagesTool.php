@@ -146,6 +146,28 @@ class ListEmailMessagesTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Timeline (Inbound + Outbound, chronologisch sortiert) eines E-Mail-Threads.',
+                'properties' => [
+                    'thread' => ['type' => 'object', 'description' => 'Kopfdaten des Threads.', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Thread-ID.'],
+                        'token' => ['type' => 'string', 'description' => 'Thread-Token.'],
+                        'subject' => ['type' => 'string', 'description' => 'Betreff (oder "Ohne Betreff").'],
+                        'comms_channel_id' => ['type' => 'integer', 'description' => 'Channel-ID.'],
+                    ]],
+                    'messages' => ['type' => 'array', 'description' => 'Nachrichten der Timeline.', 'items' => ['type' => 'object', 'properties' => [
+                        'direction' => ['type' => 'string', 'description' => '"inbound" oder "outbound".'],
+                        'at' => ['type' => ['string', 'null'], 'description' => 'Zeitpunkt (ISO 8601) oder null.'],
+                        'from' => ['type' => ['string', 'null'], 'description' => 'Absenderadresse.'],
+                        'to' => ['type' => ['string', 'null'], 'description' => 'Empfängeradresse(n).'],
+                        'subject' => ['type' => ['string', 'null'], 'description' => 'Betreff.'],
+                        'text' => ['type' => ['string', 'null'], 'description' => 'Text-Body (null wenn include_bodies=false).'],
+                        'html' => ['type' => ['string', 'null'], 'description' => 'HTML-Body (null wenn include_bodies=false).'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl Nachrichten in der Timeline.'],
+                ],
+            ],
         ];
     }
 }

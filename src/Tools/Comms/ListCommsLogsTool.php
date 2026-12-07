@@ -134,6 +134,35 @@ class ListCommsLogsTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Liste der Comms-Logs (Sends, Fehler, Events) mit Pagination.',
+                'properties' => [
+                    'logs' => ['type' => 'array', 'description' => 'Gefundene Log-Einträge.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Log-ID.'],
+                        'channel_type' => ['type' => 'string', 'description' => 'Kanaltyp (z.B. "whatsapp", "email").'],
+                        'channel_id' => ['type' => ['integer', 'null'], 'description' => 'Channel-ID oder null.'],
+                        'event' => ['type' => 'string', 'description' => 'Event (z.B. "template_sent", "message_failed").'],
+                        'status' => ['type' => 'string', 'description' => 'Status ("success", "error", "warning", "info").'],
+                        'summary' => ['type' => 'string', 'description' => 'Kurzbeschreibung.'],
+                        'details' => ['type' => ['object', 'array', 'string', 'null'], 'description' => 'Zusätzliche Detaildaten (Struktur variabel) oder null.'],
+                        'recipient' => ['type' => ['string', 'null'], 'description' => 'Empfänger (Telefonnummer/E-Mail) oder null.'],
+                        'thread_id' => ['type' => ['integer', 'null'], 'description' => 'Thread-ID oder null.'],
+                        'message_id' => ['type' => ['integer', 'null'], 'description' => 'Nachrichten-ID oder null.'],
+                        'triggered_by_user_id' => ['type' => ['integer', 'null'], 'description' => 'Auslösender User oder null.'],
+                        'source' => ['type' => ['string', 'null'], 'description' => 'Quelle (z.B. "auto_pilot", "manual_template") oder null.'],
+                        'created_at' => ['type' => ['string', 'null'], 'description' => 'Zeitpunkt (ISO 8601).'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl zurückgegebener Logs (dieser Seite).'],
+                    'pagination' => ['type' => 'object', 'description' => 'Standard-Pagination.', 'properties' => [
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit.'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl passender Datensätze.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl auf dieser Seite.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Seiten vorhanden?'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

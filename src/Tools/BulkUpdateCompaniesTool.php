@@ -169,6 +169,7 @@ class BulkUpdateCompaniesTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'company', 'bulk', 'update'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

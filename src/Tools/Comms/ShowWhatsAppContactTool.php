@@ -201,6 +201,58 @@ class ShowWhatsAppContactTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Einzelner WhatsApp-Kontakt mit aktivem Thread und Thread-History. recent_messages nur bei include_messages=true und vorhandenem aktivem Thread.',
+                'properties' => [
+                    'contact' => ['type' => 'object', 'description' => 'Kontakt-/Thread-Details.', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'WhatsApp-Thread-ID (= Kontakt-ID).'],
+                        'comms_channel_id' => ['type' => 'integer', 'description' => 'Channel-ID.'],
+                        'remote_phone_number' => ['type' => 'string', 'description' => 'Telefonnummer.'],
+                        'is_unread' => ['type' => 'boolean', 'description' => 'Ungelesen?'],
+                        'messages_count' => ['type' => 'integer', 'description' => 'Anzahl Nachrichten.'],
+                        'last_message_preview' => ['type' => ['string', 'null'], 'description' => 'Vorschau der letzten Nachricht.'],
+                        'last_direction' => ['type' => ['string', 'null'], 'description' => '"inbound"/"outbound" der letzten Nachricht, null wenn keine.'],
+                        'last_activity_at' => ['type' => ['string', 'null'], 'description' => 'Letzte Aktivität (ISO 8601).'],
+                        'window_open' => ['type' => 'boolean', 'description' => 'Ist das 24h-Fenster offen?'],
+                        'window_expires_at' => ['type' => ['string', 'null'], 'description' => 'Ablauf des 24h-Fensters (ISO 8601) oder null.'],
+                        'context_model' => ['type' => ['string', 'null'], 'description' => 'Verknüpftes Context-Model (Klasse) oder null.'],
+                        'context_model_id' => ['type' => ['integer', 'null'], 'description' => 'Context-Model-ID oder null.'],
+                        'crm_contact' => ['type' => ['object', 'null'], 'description' => 'Verknüpfter CRM-Kontakt oder null.', 'properties' => [
+                            'type' => ['type' => ['string', 'null'], 'description' => 'Typ/Klasse des Kontakts.'],
+                            'id' => ['type' => 'integer', 'description' => 'Kontakt-ID.'],
+                            'name' => ['type' => ['string', 'null'], 'description' => 'Anzeigename.'],
+                        ]],
+                        'created_at' => ['type' => ['string', 'null'], 'description' => 'Erstellt (ISO 8601).'],
+                        'updated_at' => ['type' => ['string', 'null'], 'description' => 'Letzte Änderung (ISO 8601).'],
+                    ]],
+                    'active_thread' => ['type' => ['object', 'null'], 'description' => 'Aktiver Pseudo-Thread oder null.', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Konversations-Thread-ID.'],
+                        'label' => ['type' => ['string', 'null'], 'description' => 'Label.'],
+                        'started_at' => ['type' => ['string', 'null'], 'description' => 'Start (ISO 8601).'],
+                        'messages_count' => ['type' => 'integer', 'description' => 'Anzahl Nachrichten im aktiven Thread.'],
+                    ]],
+                    'thread_history' => ['type' => 'array', 'description' => 'Alle Konversations-Threads des Kontakts.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Konversations-Thread-ID.'],
+                        'label' => ['type' => ['string', 'null'], 'description' => 'Label.'],
+                        'is_active' => ['type' => 'boolean', 'description' => 'Aktiv?'],
+                        'started_at' => ['type' => ['string', 'null'], 'description' => 'Start (ISO 8601).'],
+                        'ended_at' => ['type' => ['string', 'null'], 'description' => 'Ende (ISO 8601) oder null.'],
+                        'messages_count' => ['type' => 'integer', 'description' => 'Anzahl Nachrichten.'],
+                        'created_by_user_id' => ['type' => ['integer', 'null'], 'description' => 'Ersteller-User-ID oder null.'],
+                    ]]],
+                    'thread_count' => ['type' => 'integer', 'description' => 'Anzahl der Konversations-Threads.'],
+                    'recent_messages' => ['type' => 'array', 'description' => 'Nur bei include_messages=true: letzte Nachrichten (max. 20, chronologisch) des aktiven Threads. Feld sent_by nur bei outbound mit User.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Nachrichten-ID.'],
+                        'direction' => ['type' => ['string', 'null'], 'description' => '"inbound"/"outbound".'],
+                        'body' => ['type' => ['string', 'null'], 'description' => 'Nachrichtentext.'],
+                        'message_type' => ['type' => ['string', 'null'], 'description' => 'Nachrichtentyp.'],
+                        'status' => ['type' => ['string', 'null'], 'description' => 'Status.'],
+                        'created_at' => ['type' => ['string', 'null'], 'description' => 'Erstellt (ISO 8601).'],
+                        'sent_by' => ['type' => 'string', 'description' => 'Nur bei outbound mit User: Name oder E-Mail.'],
+                    ]]],
+                ],
+            ],
         ];
     }
 }

@@ -245,6 +245,7 @@ class BulkCreateContactsTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'contact', 'bulk', 'create'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

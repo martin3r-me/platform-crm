@@ -86,6 +86,7 @@ class DeleteCompanyTypeTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'lookup', 'company_type', 'delete'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

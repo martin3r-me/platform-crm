@@ -127,6 +127,35 @@ class ListContactListsTool implements ToolContract, ToolMetadataContract
             'category' => 'read',
             'tags' => ['crm', 'contact_list', 'list'],
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Liste von CRM-Kontaktlisten mit Pagination und Team-Bezug.',
+                'properties' => [
+                    'contact_lists' => ['type' => 'array', 'description' => 'Gefundene Kontaktlisten.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer'],
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => ['string', 'null']],
+                        'description' => ['type' => ['string', 'null']],
+                        'color' => ['type' => ['string', 'null'], 'description' => 'Farbschlüssel.'],
+                        'is_active' => ['type' => 'boolean'],
+                        'member_count' => ['type' => ['integer', 'null'], 'description' => 'Gesamtzahl der Mitglieder.'],
+                        'created_by' => ['type' => ['string', 'null'], 'description' => 'Name des Erstellers.'],
+                        'owned_by' => ['type' => ['string', 'null'], 'description' => 'Name des Besitzers.'],
+                        'owned_by_user_id' => ['type' => ['integer', 'null']],
+                        'created_at' => ['type' => 'string', 'description' => 'ISO-8601.'],
+                        'updated_at' => ['type' => 'string', 'description' => 'ISO-8601.'],
+                    ]]],
+                    'pagination' => ['type' => 'object', 'description' => 'Pagination-Infos.', 'properties' => [
+                        'limit' => ['type' => 'integer'],
+                        'offset' => ['type' => 'integer'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl vor limit/offset.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl in dieser Antwort.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Einträge verfügbar?'],
+                    ]],
+                    'team_id' => ['type' => 'integer', 'description' => 'Verwendetes (Root-)Team.'],
+                    'message' => ['type' => 'string', 'description' => 'Menschenlesbare Zusammenfassung.'],
+                ],
+            ],
         ];
     }
 }

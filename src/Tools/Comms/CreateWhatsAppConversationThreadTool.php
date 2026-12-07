@@ -143,6 +143,7 @@ class CreateWhatsAppConversationThreadTool implements ToolContract, ToolMetadata
             'requires_auth' => true,
             'requires_team' => true,
             'idempotent' => false,
+            'dry_run' => 'transactional',
         ];
     }
 }

@@ -143,6 +143,33 @@ class ListChannelsTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Liste der Comms-Kanäle (E-Mail-Absender etc.) mit Pagination.',
+                'properties' => [
+                    'channels' => ['type' => 'array', 'description' => 'Gefundene Kanäle.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Channel-ID (comms_channel_id).'],
+                        'team_id' => ['type' => 'integer', 'description' => 'Root-Team-ID.'],
+                        'type' => ['type' => 'string', 'description' => 'Kanaltyp (z.B. "email", "whatsapp").'],
+                        'provider' => ['type' => 'string', 'description' => 'Provider (z.B. "postmark").'],
+                        'name' => ['type' => ['string', 'null'], 'description' => 'Anzeigename oder null.'],
+                        'sender_identifier' => ['type' => 'string', 'description' => 'Absender-Identifier (E-Mail/Telefonnummer).'],
+                        'visibility' => ['type' => 'string', 'description' => 'Sichtbarkeit (private|team).'],
+                        'is_active' => ['type' => 'boolean', 'description' => 'Aktiv?'],
+                        'created_by_user_id' => ['type' => 'integer', 'description' => 'Ersteller-User-ID.'],
+                        'created_at' => ['type' => ['string', 'null'], 'description' => 'Erstellzeitpunkt (ISO 8601).'],
+                        'updated_at' => ['type' => ['string', 'null'], 'description' => 'Letzte Änderung (ISO 8601).'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl zurückgegebener Kanäle (dieser Seite).'],
+                    'pagination' => ['type' => 'object', 'description' => 'Standard-Pagination.', 'properties' => [
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit.'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl passender Datensätze.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl auf dieser Seite.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Seiten vorhanden?'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

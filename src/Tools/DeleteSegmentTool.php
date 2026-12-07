@@ -77,6 +77,7 @@ class DeleteSegmentTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'lookup', 'segment', 'delete'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

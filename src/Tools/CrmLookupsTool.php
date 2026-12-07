@@ -136,6 +136,22 @@ class CrmLookupsTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Statische Übersicht der verfügbaren CRM-Lookup-Keys plus Kurzanleitung. Immer dieselbe Struktur (keine Parameter).',
+                'properties' => [
+                    'lookups' => ['type' => 'array', 'description' => 'Verfügbare Lookup-Typen.', 'items' => ['type' => 'object', 'properties' => [
+                        'key' => ['type' => 'string', 'description' => 'Lookup-Key für crm.lookup.GET (Parameter "lookup").'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung des Lookup-Typs.'],
+                        'tool' => ['type' => 'string', 'description' => 'Folge-Tool zum Abfragen der Einträge (immer "crm.lookup.GET").'],
+                    ]]],
+                    'how_to' => ['type' => 'object', 'description' => 'Kurzanleitung in drei Schritten.', 'properties' => [
+                        'step_1' => ['type' => 'string'],
+                        'step_2' => ['type' => 'string'],
+                        'step_3' => ['type' => 'string'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

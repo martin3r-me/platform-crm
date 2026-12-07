@@ -265,6 +265,46 @@ class WhatsAppOverviewTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'WhatsApp-Dashboard (team-scoped): Kennzahlen, Kanäle, ungelesene Kontakte und letzte Aktivitäten. Bei fehlenden Kanälen sind Listen leer und Zähler 0.',
+                'properties' => [
+                    'summary' => ['type' => 'object', 'description' => 'Aggregierte Kennzahlen.', 'properties' => [
+                        'channels_count' => ['type' => 'integer', 'description' => 'Anzahl zugänglicher WhatsApp-Kanäle.'],
+                        'total_contacts' => ['type' => 'integer', 'description' => 'Gesamtzahl Kontakte/Threads.'],
+                        'unread_contacts' => ['type' => 'integer', 'description' => 'Kontakte mit ungelesenen Nachrichten.'],
+                        'active_threads' => ['type' => 'integer', 'description' => 'Aktive Konversations-Threads.'],
+                        'messages_today' => ['type' => 'integer', 'description' => 'Nachrichten heute.'],
+                        'messages_this_week' => ['type' => 'integer', 'description' => 'Nachrichten diese Woche.'],
+                    ]],
+                    'channels' => ['type' => 'array', 'description' => 'Zugängliche WhatsApp-Kanäle.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Channel-ID.'],
+                        'name' => ['type' => ['string', 'null'], 'description' => 'Kanalname.'],
+                        'sender_identifier' => ['type' => ['string', 'null'], 'description' => 'Absender-Identifier (Telefonnummer).'],
+                        'visibility' => ['type' => ['string', 'null'], 'description' => 'Sichtbarkeit (private|team).'],
+                        'contacts_count' => ['type' => 'integer', 'description' => 'Anzahl Kontakte des Kanals.'],
+                    ]]],
+                    'unread_contacts' => ['type' => 'array', 'description' => 'Top 10 ungelesene Kontakte.', 'items' => ['type' => 'object', 'properties' => [
+                        'thread_id' => ['type' => 'integer', 'description' => 'WhatsApp-Thread-ID.'],
+                        'remote_phone_number' => ['type' => ['string', 'null'], 'description' => 'Telefonnummer.'],
+                        'contact_name' => ['type' => ['string', 'null'], 'description' => 'Name des verknüpften CRM-Kontakts oder null.'],
+                        'last_message_preview' => ['type' => ['string', 'null'], 'description' => 'Vorschau der letzten Nachricht.'],
+                        'last_activity_at' => ['type' => ['string', 'null'], 'description' => 'Letzte Aktivität (ISO 8601).'],
+                    ]]],
+                    'recent_activity' => ['type' => 'array', 'description' => 'Letzte 10 Nachrichten über alle Threads. Feld sent_by nur bei outbound mit User.', 'items' => ['type' => 'object', 'properties' => [
+                        'message_id' => ['type' => 'integer', 'description' => 'Nachrichten-ID.'],
+                        'thread_id' => ['type' => 'integer', 'description' => 'WhatsApp-Thread-ID.'],
+                        'remote_phone_number' => ['type' => ['string', 'null'], 'description' => 'Telefonnummer.'],
+                        'direction' => ['type' => ['string', 'null'], 'description' => '"inbound"/"outbound".'],
+                        'body_preview' => ['type' => 'string', 'description' => 'Vorschau des Nachrichtentexts (max. 100 Zeichen).'],
+                        'message_type' => ['type' => ['string', 'null'], 'description' => 'Nachrichtentyp.'],
+                        'status' => ['type' => ['string', 'null'], 'description' => 'Status.'],
+                        'created_at' => ['type' => ['string', 'null'], 'description' => 'Erstellt (ISO 8601).'],
+                        'sent_by' => ['type' => 'string', 'description' => 'Nur bei outbound mit User: Name des Senders.'],
+                    ]]],
+                    'available_tools' => ['type' => 'object', 'description' => 'Discovery: verfügbare WhatsApp-Tools (contacts, threads, messages) und typische Abläufe.'],
+                ],
+            ],
         ];
     }
 }

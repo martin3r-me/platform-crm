@@ -169,6 +169,20 @@ class CommsOverviewTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Statische Discovery-Übersicht der Comms-Tools und typischen Abläufe (keine DB-Daten).',
+                'properties' => [
+                    'capabilities' => ['type' => 'object', 'description' => 'Fähigkeiten-Gruppen (channels, email_threads, email_messages, wa_overview, wa_contacts, wa_threads, wa_messages). Je Gruppe {purpose:string, tools:{<rolle>:<tool_name>}}.'],
+                    'typical_flows' => ['type' => 'array', 'description' => 'Typische Schritt-für-Schritt-Abläufe für E-Mail und WhatsApp.', 'items' => ['type' => 'object', 'properties' => [
+                        'name' => ['type' => 'string', 'description' => 'Name des Ablaufs.'],
+                        'description' => ['type' => 'string', 'description' => 'Kurzbeschreibung.'],
+                        'steps' => ['type' => 'array', 'description' => 'Einzelschritte als Text.', 'items' => ['type' => 'string']],
+                        'example' => ['type' => ['object', 'null'], 'description' => 'Optionale Beispiel-Aufrufe (nicht bei allen Flows vorhanden).'],
+                    ]]],
+                    'notes' => ['type' => 'array', 'description' => 'Allgemeine Hinweise.', 'items' => ['type' => 'string']],
+                ],
+            ],
         ];
     }
 }

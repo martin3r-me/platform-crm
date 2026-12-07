@@ -165,6 +165,41 @@ class ListContactsTool implements ToolContract, ToolMetadataContract
             'category' => 'read',
             'tags' => ['crm', 'contact', 'list'],
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Liste von CRM-Contacts (policy-gefiltert) mit Pagination und Team-Bezug.',
+                'properties' => [
+                    'contacts' => ['type' => 'array', 'description' => 'Gefundene Contacts (nur sichtbare).', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer'],
+                        'uuid' => ['type' => 'string'],
+                        'first_name' => ['type' => ['string', 'null']],
+                        'last_name' => ['type' => ['string', 'null']],
+                        'middle_name' => ['type' => ['string', 'null']],
+                        'nickname' => ['type' => ['string', 'null']],
+                        'full_name' => ['type' => 'string', 'description' => 'Zusammengesetzter Name (first + last, getrimmt).'],
+                        'birth_date' => ['type' => ['string', 'null'], 'description' => 'Datum (Y-m-d).'],
+                        'salutation' => ['type' => ['string', 'null']],
+                        'academic_title' => ['type' => ['string', 'null']],
+                        'gender' => ['type' => ['string', 'null']],
+                        'language' => ['type' => ['string', 'null']],
+                        'contact_status' => ['type' => ['string', 'null']],
+                        'is_active' => ['type' => 'boolean'],
+                        'created_by' => ['type' => ['string', 'null'], 'description' => 'Name des Erstellers.'],
+                        'owned_by' => ['type' => ['string', 'null'], 'description' => 'Name des Besitzers.'],
+                        'created_at' => ['type' => 'string', 'description' => 'ISO-8601.'],
+                        'updated_at' => ['type' => 'string', 'description' => 'ISO-8601.'],
+                    ]]],
+                    'pagination' => ['type' => 'object', 'description' => 'Pagination-Infos.', 'properties' => [
+                        'limit' => ['type' => 'integer'],
+                        'offset' => ['type' => 'integer'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl vor limit/offset (vor Policy-Filter).'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl vor Policy-Filter.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Einträge verfügbar?'],
+                    ]],
+                    'team_id' => ['type' => 'integer', 'description' => 'Verwendetes (Root-)Team.'],
+                    'message' => ['type' => 'string', 'description' => 'Menschenlesbare Zusammenfassung.'],
+                ],
+            ],
         ];
     }
 }

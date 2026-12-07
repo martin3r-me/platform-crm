@@ -77,6 +77,7 @@ class DeleteContactSourceTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'lookup', 'contact_source', 'delete'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

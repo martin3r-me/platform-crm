@@ -117,6 +117,36 @@ class ListContactListMembersTool implements ToolContract, ToolMetadataContract
             'category' => 'read',
             'tags' => ['crm', 'contact_list', 'members', 'list'],
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Mitglieder einer CRM-Kontaktliste mit Pagination.',
+                'properties' => [
+                    'contact_list_id' => ['type' => 'integer', 'description' => 'ID der Kontaktliste.'],
+                    'contact_list_name' => ['type' => ['string', 'null'], 'description' => 'Name der Kontaktliste.'],
+                    'members' => ['type' => 'array', 'description' => 'Gefundene Mitglieder.', 'items' => ['type' => 'object', 'properties' => [
+                        'member_id' => ['type' => 'integer', 'description' => 'ID des Listen-Mitglied-Eintrags.'],
+                        'contact_id' => ['type' => ['integer', 'null']],
+                        'contact_uuid' => ['type' => ['string', 'null']],
+                        'first_name' => ['type' => ['string', 'null']],
+                        'last_name' => ['type' => ['string', 'null']],
+                        'full_name' => ['type' => 'string', 'description' => 'Zusammengesetzter Name (first + last, getrimmt).'],
+                        'email' => ['type' => ['string', 'null'], 'description' => 'Primäre E-Mail-Adresse.'],
+                        'phone' => ['type' => ['string', 'null'], 'description' => 'Primäre Telefonnummer (international).'],
+                        'is_active' => ['type' => ['boolean', 'null'], 'description' => 'Aktiv-Status des Contacts.'],
+                        'notes' => ['type' => ['string', 'null']],
+                        'added_by' => ['type' => ['string', 'null'], 'description' => 'Name des hinzufügenden Users.'],
+                        'added_at' => ['type' => ['string', 'null'], 'description' => 'ISO-8601.'],
+                    ]]],
+                    'pagination' => ['type' => 'object', 'description' => 'Pagination-Infos.', 'properties' => [
+                        'limit' => ['type' => 'integer'],
+                        'offset' => ['type' => 'integer'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl vor limit/offset.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl in dieser Antwort.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Einträge verfügbar?'],
+                    ]],
+                    'message' => ['type' => 'string', 'description' => 'Menschenlesbare Zusammenfassung.'],
+                ],
+            ],
         ];
     }
 }

@@ -127,6 +127,7 @@ class DeleteEmailThreadTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'idempotent' => false,
             'confirmation_required' => true,
+            'dry_run' => 'transactional',
         ];
     }
 }

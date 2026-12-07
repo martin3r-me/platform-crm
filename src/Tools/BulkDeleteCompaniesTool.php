@@ -127,6 +127,7 @@ class BulkDeleteCompaniesTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'company', 'bulk', 'delete'],
             'risk_level' => 'destructive',
+            'dry_run' => 'transactional',
         ];
     }
 }

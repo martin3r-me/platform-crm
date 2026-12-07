@@ -235,6 +235,7 @@ class CreateCompanyTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'company', 'create'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

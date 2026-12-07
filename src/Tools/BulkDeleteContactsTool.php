@@ -125,6 +125,7 @@ class BulkDeleteContactsTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'contact', 'bulk', 'delete'],
             'risk_level' => 'destructive',
+            'dry_run' => 'transactional',
         ];
     }
 }

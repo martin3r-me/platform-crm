@@ -92,6 +92,35 @@ class GetNewsletterTool implements ToolContract, ToolMetadataContract
             'category' => 'read',
             'tags' => ['crm', 'newsletter', 'detail'],
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Detail eines Newsletters inkl. Kanal, Empfängerlisten und Stats. html_body ist auf ~500 Zeichen gekürzt.',
+                'properties' => [
+                    'id' => ['type' => 'integer', 'description' => 'Newsletter-ID.'],
+                    'uuid' => ['type' => ['string', 'null'], 'description' => 'UUID.'],
+                    'name' => ['type' => ['string', 'null'], 'description' => 'Name.'],
+                    'subject' => ['type' => ['string', 'null'], 'description' => 'Betreff.'],
+                    'preheader' => ['type' => ['string', 'null'], 'description' => 'Preheader.'],
+                    'status' => ['type' => ['string', 'null'], 'description' => 'Status (draft/scheduled/sending/sent/cancelled).'],
+                    'html_body' => ['type' => ['string', 'null'], 'description' => 'Gekürzter HTML-Inhalt (max. ~500 Zeichen + "..."), null wenn leer.'],
+                    'channel' => ['type' => ['object', 'null'], 'description' => 'Versand-Kanal oder null.', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Channel-ID.'],
+                        'name' => ['type' => ['string', 'null'], 'description' => 'Kanalname.'],
+                        'sender' => ['type' => ['string', 'null'], 'description' => 'Absender-Identifier.'],
+                    ]],
+                    'contact_lists' => ['type' => 'array', 'description' => 'Verknüpfte Empfängerlisten.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Listen-ID.'],
+                        'name' => ['type' => ['string', 'null'], 'description' => 'Listenname.'],
+                        'member_count' => ['type' => ['integer', 'null'], 'description' => 'Anzahl Mitglieder.'],
+                    ]]],
+                    'stats' => ['type' => ['object', 'null'], 'description' => 'Versand-Statistiken (Zähler) oder null.'],
+                    'scheduled_at' => ['type' => ['string', 'null'], 'description' => 'Geplanter Versand (ISO 8601) oder null.'],
+                    'sent_at' => ['type' => ['string', 'null'], 'description' => 'Versandzeitpunkt (ISO 8601) oder null.'],
+                    'created_by' => ['type' => ['string', 'null'], 'description' => 'Name des erstellenden Users.'],
+                    'created_at' => ['type' => 'string', 'description' => 'Erstellzeitpunkt (ISO 8601).'],
+                    'updated_at' => ['type' => 'string', 'description' => 'Letzte Änderung (ISO 8601).'],
+                ],
+            ],
         ];
     }
 }

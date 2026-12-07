@@ -114,6 +114,7 @@ class CreateEmailThreadTool implements ToolContract, ToolMetadataContract
             'requires_auth' => true,
             'requires_team' => true,
             'idempotent' => false,
+            'dry_run' => 'transactional',
         ];
     }
 }

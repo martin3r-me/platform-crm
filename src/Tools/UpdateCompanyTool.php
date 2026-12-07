@@ -3,6 +3,7 @@
 namespace Platform\Crm\Tools;
 
 use Platform\Core\Contracts\ToolContract;
+use Platform\Core\Contracts\ToolMetadataContract;
 use Platform\Core\Contracts\ToolContext;
 use Platform\Core\Contracts\ToolResult;
 use Platform\Core\Tools\Concerns\HasStandardizedWriteOperations;
@@ -13,7 +14,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 /**
  * Tool zum Bearbeiten von Companies im CRM-Modul
  */
-class UpdateCompanyTool implements ToolContract
+class UpdateCompanyTool implements ToolContract, ToolMetadataContract
 {
     use HasStandardizedWriteOperations;
 
@@ -202,6 +203,17 @@ class UpdateCompanyTool implements ToolContract
         } catch (\Throwable $e) {
             return ToolResult::error('EXECUTION_ERROR', 'Fehler beim Aktualisieren der Company: ' . $e->getMessage());
         }
+    }
+
+    public function getMetadata(): array
+    {
+        return [
+            'read_only' => false,
+            'category' => 'action',
+            'tags' => ['crm', 'company', 'update'],
+            'risk_level' => 'write',
+            'dry_run' => 'transactional',
+        ];
     }
 }
 

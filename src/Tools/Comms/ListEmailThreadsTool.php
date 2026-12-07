@@ -128,6 +128,31 @@ class ListEmailThreadsTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Liste der E-Mail-Threads eines Kanals mit Pagination.',
+                'properties' => [
+                    'threads' => ['type' => 'array', 'description' => 'Gefundene Threads.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Thread-ID (thread_id).'],
+                        'comms_channel_id' => ['type' => 'integer', 'description' => 'Channel-ID.'],
+                        'token' => ['type' => 'string', 'description' => 'Thread-Token.'],
+                        'subject' => ['type' => 'string', 'description' => 'Betreff (oder "Ohne Betreff").'],
+                        'counterpart' => ['type' => 'string', 'description' => 'Gegenstelle (letzte In-/Outbound-Adresse), ggf. leer.'],
+                        'messages_count' => ['type' => 'integer', 'description' => 'Anzahl Nachrichten (Inbound + Outbound).'],
+                        'last_direction' => ['type' => ['string', 'null'], 'description' => '"inbound"/"outbound" der letzten Nachricht, null wenn keine.'],
+                        'last_at' => ['type' => ['string', 'null'], 'description' => 'Zeitpunkt der letzten Aktivität (ISO 8601).'],
+                        'updated_at' => ['type' => ['string', 'null'], 'description' => 'Letzte Änderung (ISO 8601).'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl zurückgegebener Threads (dieser Seite).'],
+                    'pagination' => ['type' => 'object', 'description' => 'Standard-Pagination.', 'properties' => [
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit.'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl passender Datensätze.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl auf dieser Seite.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Seiten vorhanden?'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

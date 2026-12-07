@@ -192,6 +192,50 @@ class ShowWhatsAppConversationThreadTool implements ToolContract, ToolMetadataCo
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Einzelner Pseudo-Thread (Konversations-Thread) mit paginierten Nachrichten.',
+                'properties' => [
+                    'conversation_thread' => ['type' => 'object', 'description' => 'Kopfdaten des Konversations-Threads.', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Konversations-Thread-ID.'],
+                        'uuid' => ['type' => ['string', 'null'], 'description' => 'UUID.'],
+                        'label' => ['type' => ['string', 'null'], 'description' => 'Thema/Label.'],
+                        'is_active' => ['type' => 'boolean', 'description' => 'Aktiv (noch nicht beendet)?'],
+                        'started_at' => ['type' => ['string', 'null'], 'description' => 'Start (ISO 8601).'],
+                        'ended_at' => ['type' => ['string', 'null'], 'description' => 'Ende (ISO 8601) oder null.'],
+                    ]],
+                    'whatsapp_thread' => ['type' => 'object', 'description' => 'Der zugehörige WhatsApp-Kontakt/Thread.', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'WhatsApp-Thread-ID.'],
+                        'remote_phone_number' => ['type' => ['string', 'null'], 'description' => 'Telefonnummer.'],
+                    ]],
+                    'messages' => ['type' => 'array', 'description' => 'Nachrichten (chronologisch). Felder sent_by/template_name/attachments nur bei Bedarf.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Nachrichten-ID.'],
+                        'direction' => ['type' => ['string', 'null'], 'description' => '"inbound"/"outbound".'],
+                        'body' => ['type' => ['string', 'null'], 'description' => 'Nachrichtentext.'],
+                        'message_type' => ['type' => ['string', 'null'], 'description' => 'Nachrichtentyp.'],
+                        'media_display_type' => ['type' => ['string', 'null'], 'description' => 'Anzeigetyp für Medien.'],
+                        'has_media' => ['type' => 'boolean', 'description' => 'Hat Medienanhänge?'],
+                        'status' => ['type' => ['string', 'null'], 'description' => 'Status.'],
+                        'sent_at' => ['type' => ['string', 'null'], 'description' => 'Gesendet (ISO 8601).'],
+                        'delivered_at' => ['type' => ['string', 'null'], 'description' => 'Zugestellt (ISO 8601).'],
+                        'read_at' => ['type' => ['string', 'null'], 'description' => 'Gelesen (ISO 8601).'],
+                        'created_at' => ['type' => ['string', 'null'], 'description' => 'Erstellt (ISO 8601).'],
+                        'sent_by' => ['type' => 'object', 'description' => 'Nur bei outbound mit User: {id, name}.', 'properties' => [
+                            'id' => ['type' => 'integer', 'description' => 'User-ID.'],
+                            'name' => ['type' => 'string', 'description' => 'Name oder E-Mail.'],
+                        ]],
+                        'template_name' => ['type' => 'string', 'description' => 'Nur bei Template-Nachrichten.'],
+                        'attachments' => ['type' => 'array', 'description' => 'Nur bei include_attachments=true.', 'items' => ['type' => 'object']],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl zurückgegebener Nachrichten (dieser Seite).'],
+                    'pagination' => ['type' => 'object', 'description' => 'Pagination (offset-basiert).', 'properties' => [
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl Nachrichten im Thread.'],
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit (max. 200).'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Nachrichten vorhanden?'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

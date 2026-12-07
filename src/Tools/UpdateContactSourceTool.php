@@ -121,6 +121,7 @@ class UpdateContactSourceTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'lookup', 'contact_source', 'update'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

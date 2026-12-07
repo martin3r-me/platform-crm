@@ -113,6 +113,36 @@ class ListNewslettersTool implements ToolContract, ToolMetadataContract
             'category' => 'read',
             'tags' => ['crm', 'newsletter', 'list'],
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Liste der Newsletter/Kampagnen mit Pagination.',
+                'properties' => [
+                    'newsletters' => ['type' => 'array', 'description' => 'Gefundene Newsletter.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Newsletter-ID.'],
+                        'uuid' => ['type' => ['string', 'null'], 'description' => 'UUID.'],
+                        'name' => ['type' => ['string', 'null'], 'description' => 'Name.'],
+                        'subject' => ['type' => ['string', 'null'], 'description' => 'Betreff.'],
+                        'status' => ['type' => ['string', 'null'], 'description' => 'Status (draft/scheduled/sending/sent/cancelled).'],
+                        'contact_lists' => ['type' => 'array', 'description' => 'Namen der verknüpften Empfängerlisten.', 'items' => ['type' => 'string']],
+                        'contact_lists_count' => ['type' => 'integer', 'description' => 'Anzahl verknüpfter Listen.'],
+                        'channel' => ['type' => ['string', 'null'], 'description' => 'Name des Versand-Kanals oder null.'],
+                        'stats' => ['type' => ['object', 'null'], 'description' => 'Versand-Statistiken oder null.'],
+                        'scheduled_at' => ['type' => ['string', 'null'], 'description' => 'Geplanter Versand (ISO 8601) oder null.'],
+                        'sent_at' => ['type' => ['string', 'null'], 'description' => 'Versandzeitpunkt (ISO 8601) oder null.'],
+                        'created_by' => ['type' => ['string', 'null'], 'description' => 'Name des erstellenden Users.'],
+                        'created_at' => ['type' => 'string', 'description' => 'Erstellzeitpunkt (ISO 8601).'],
+                    ]]],
+                    'pagination' => ['type' => 'object', 'description' => 'Standard-Pagination.', 'properties' => [
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit.'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl passender Datensätze.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl auf dieser Seite.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Seiten vorhanden?'],
+                    ]],
+                    'team_id' => ['type' => 'integer', 'description' => 'Aufgelöste Root-Team-ID.'],
+                    'message' => ['type' => 'string', 'description' => 'Zusammenfassung (z.B. "5 Newsletter gefunden.").'],
+                ],
+            ],
         ];
     }
 }

@@ -126,6 +126,7 @@ class CreateContactListTool implements ToolContract, ToolMetadataContract
             'tags' => ['crm', 'contact_list', 'create'],
             'read_only' => false,
             'risk_level' => 'low',
+            'dry_run' => 'transactional',
         ];
     }
 }

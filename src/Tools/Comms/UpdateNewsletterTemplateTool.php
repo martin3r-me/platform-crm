@@ -89,6 +89,7 @@ class UpdateNewsletterTemplateTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'newsletter', 'template', 'update'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

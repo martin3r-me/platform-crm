@@ -121,6 +121,7 @@ class UpdateSegmentTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'lookup', 'segment', 'update'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

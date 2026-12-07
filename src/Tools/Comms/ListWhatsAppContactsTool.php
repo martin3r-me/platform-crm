@@ -162,6 +162,37 @@ class ListWhatsAppContactsTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Liste der WhatsApp-Kontakte (ein Kontakt = ein WhatsApp-Thread) mit Pagination.',
+                'properties' => [
+                    'contacts' => ['type' => 'array', 'description' => 'Gefundene Kontakte.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'WhatsApp-Thread-ID (= Kontakt-ID).'],
+                        'comms_channel_id' => ['type' => 'integer', 'description' => 'Channel-ID.'],
+                        'remote_phone_number' => ['type' => 'string', 'description' => 'Telefonnummer des Kontakts.'],
+                        'contact_name' => ['type' => ['string', 'null'], 'description' => 'Name des verknüpften CRM-Kontakts oder null.'],
+                        'contact_type' => ['type' => ['string', 'null'], 'description' => 'Typ/Klasse des verknüpften Kontakts oder null.'],
+                        'contact_id' => ['type' => ['integer', 'null'], 'description' => 'ID des verknüpften Kontakts oder null.'],
+                        'is_unread' => ['type' => 'boolean', 'description' => 'Hat ungelesene Nachrichten?'],
+                        'messages_count' => ['type' => 'integer', 'description' => 'Anzahl Nachrichten.'],
+                        'last_message_preview' => ['type' => ['string', 'null'], 'description' => 'Vorschau der letzten Nachricht.'],
+                        'last_direction' => ['type' => ['string', 'null'], 'description' => '"inbound"/"outbound" der letzten Nachricht, null wenn keine.'],
+                        'last_activity_at' => ['type' => ['string', 'null'], 'description' => 'Zeitpunkt der letzten Aktivität (ISO 8601).'],
+                        'active_thread_label' => ['type' => ['string', 'null'], 'description' => 'Label des aktiven Pseudo-Threads oder null.'],
+                        'active_thread_id' => ['type' => ['integer', 'null'], 'description' => 'ID des aktiven Pseudo-Threads oder null.'],
+                        'window_open' => ['type' => 'boolean', 'description' => 'Ist das 24h-Fenster offen?'],
+                        'updated_at' => ['type' => ['string', 'null'], 'description' => 'Letzte Änderung (ISO 8601).'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl zurückgegebener Kontakte (dieser Seite).'],
+                    'pagination' => ['type' => 'object', 'description' => 'Standard-Pagination.', 'properties' => [
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit.'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl passender Datensätze.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl auf dieser Seite.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Seiten vorhanden?'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

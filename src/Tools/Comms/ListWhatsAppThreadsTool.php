@@ -197,6 +197,39 @@ class ListWhatsAppThreadsTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Liste der WhatsApp-Konversationen (Threads) mit Pagination.',
+                'properties' => [
+                    'threads' => ['type' => 'array', 'description' => 'Gefundene Threads.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Thread-ID.'],
+                        'comms_channel_id' => ['type' => 'integer', 'description' => 'Channel-ID.'],
+                        'token' => ['type' => 'string', 'description' => 'Thread-Token.'],
+                        'remote_phone_number' => ['type' => 'string', 'description' => 'Telefonnummer des Kontakts.'],
+                        'is_unread' => ['type' => 'boolean', 'description' => 'Ungelesen?'],
+                        'messages_count' => ['type' => 'integer', 'description' => 'Anzahl Nachrichten.'],
+                        'last_direction' => ['type' => ['string', 'null'], 'description' => '"inbound"/"outbound" der letzten Nachricht, null wenn keine.'],
+                        'last_message_preview' => ['type' => ['string', 'null'], 'description' => 'Vorschau der letzten Nachricht.'],
+                        'last_at' => ['type' => ['string', 'null'], 'description' => 'Zeitpunkt der letzten Aktivität (ISO 8601).'],
+                        'context_model' => ['type' => ['string', 'null'], 'description' => 'Verknüpftes Context-Model (Klasse) oder null.'],
+                        'context_model_id' => ['type' => ['integer', 'null'], 'description' => 'Context-Model-ID oder null.'],
+                        'updated_at' => ['type' => ['string', 'null'], 'description' => 'Letzte Änderung (ISO 8601).'],
+                        'active_conversation_thread' => ['type' => ['object', 'null'], 'description' => 'Aktiver Pseudo-Thread oder null.', 'properties' => [
+                            'id' => ['type' => 'integer', 'description' => 'Konversations-Thread-ID.'],
+                            'label' => ['type' => ['string', 'null'], 'description' => 'Label.'],
+                            'started_at' => ['type' => ['string', 'null'], 'description' => 'Start (ISO 8601).'],
+                        ]],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl zurückgegebener Threads (dieser Seite).'],
+                    'pagination' => ['type' => 'object', 'description' => 'Standard-Pagination.', 'properties' => [
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit.'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl passender Datensätze.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl auf dieser Seite.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Seiten vorhanden?'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

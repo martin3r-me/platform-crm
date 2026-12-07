@@ -85,6 +85,7 @@ class RemoveContactListMembersTool implements ToolContract, ToolMetadataContract
             'tags' => ['crm', 'contact_list', 'members', 'remove'],
             'read_only' => false,
             'risk_level' => 'medium',
+            'dry_run' => 'transactional',
         ];
     }
 }

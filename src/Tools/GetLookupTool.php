@@ -192,6 +192,26 @@ class GetLookupTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Einträge einer CRM-Lookup-Tabelle (abhängig vom Parameter "lookup") mit Pagination.',
+                'properties' => [
+                    'lookup' => ['type' => 'string', 'description' => 'Der angefragte Lookup-Key (Echo des Eingabeparameters).'],
+                    'items' => ['type' => 'array', 'description' => 'Gefundene Lookup-Einträge.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Lookup-ID (in Write-Tools verwenden).'],
+                        'name' => ['type' => ['string', 'null'], 'description' => 'Anzeigename.'],
+                        'code' => ['type' => ['string', 'null'], 'description' => 'Code (z.B. DE, BUSINESS, DR).'],
+                        'is_active' => ['type' => 'boolean', 'description' => 'Aktiv?'],
+                    ]]],
+                    'pagination' => ['type' => 'object', 'description' => 'Pagination-Infos.', 'properties' => [
+                        'limit' => ['type' => 'integer'],
+                        'offset' => ['type' => 'integer'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl vor limit/offset.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl in dieser Antwort.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Einträge verfügbar?'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

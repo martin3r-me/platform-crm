@@ -98,6 +98,33 @@ class GetContactListTool implements ToolContract, ToolMetadataContract
             'tags' => ['crm', 'contact_list', 'get'],
             'read_only' => true,
             'risk_level' => 'safe',
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Einzelne Kontaktliste inkl. Member-Preview (erste 20 Kontakte).',
+                'properties' => [
+                    'id' => ['type' => 'integer', 'description' => 'Kontaktlisten-ID.'],
+                    'uuid' => ['type' => 'string'],
+                    'name' => ['type' => ['string', 'null']],
+                    'description' => ['type' => ['string', 'null']],
+                    'color' => ['type' => ['string', 'null'], 'description' => 'Farbschlüssel.'],
+                    'is_active' => ['type' => 'boolean'],
+                    'member_count' => ['type' => ['integer', 'null'], 'description' => 'Gesamtzahl der Mitglieder.'],
+                    'created_by_user_id' => ['type' => ['integer', 'null']],
+                    'created_by' => ['type' => ['string', 'null'], 'description' => 'Name des Erstellers.'],
+                    'owned_by_user_id' => ['type' => ['integer', 'null']],
+                    'owned_by' => ['type' => ['string', 'null'], 'description' => 'Name des Besitzers.'],
+                    'team_id' => ['type' => ['integer', 'null']],
+                    'member_preview' => ['type' => 'array', 'description' => 'Vorschau der ersten 20 Mitglieder.', 'items' => ['type' => 'object', 'properties' => [
+                        'contact_id' => ['type' => ['integer', 'null']],
+                        'name' => ['type' => 'string', 'description' => 'Zusammengesetzter Name (first + last, getrimmt).'],
+                        'email' => ['type' => ['string', 'null'], 'description' => 'Primäre E-Mail-Adresse.'],
+                        'added_at' => ['type' => ['string', 'null'], 'description' => 'ISO-8601.'],
+                        'notes' => ['type' => ['string', 'null']],
+                    ]]],
+                    'created_at' => ['type' => ['string', 'null'], 'description' => 'ISO-8601.'],
+                    'updated_at' => ['type' => ['string', 'null'], 'description' => 'ISO-8601.'],
+                ],
+            ],
         ];
     }
 }

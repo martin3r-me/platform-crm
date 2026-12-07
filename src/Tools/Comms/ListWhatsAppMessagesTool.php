@@ -193,6 +193,52 @@ class ListWhatsAppMessagesTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Nachrichten einer WhatsApp-Konversation mit Thread-Kontext und Pagination.',
+                'properties' => [
+                    'thread' => ['type' => 'object', 'description' => 'Kontext des WhatsApp-Threads.', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Thread-ID.'],
+                        'comms_channel_id' => ['type' => 'integer', 'description' => 'Channel-ID.'],
+                        'remote_phone_number' => ['type' => ['string', 'null'], 'description' => 'Telefonnummer.'],
+                        'is_unread' => ['type' => 'boolean', 'description' => 'Ungelesen?'],
+                        'active_conversation_thread' => ['type' => ['object', 'null'], 'description' => 'Aktiver Pseudo-Thread oder null.', 'properties' => [
+                            'id' => ['type' => 'integer', 'description' => 'Konversations-Thread-ID.'],
+                            'label' => ['type' => ['string', 'null'], 'description' => 'Label.'],
+                            'started_at' => ['type' => ['string', 'null'], 'description' => 'Start (ISO 8601).'],
+                        ]],
+                    ]],
+                    'messages' => ['type' => 'array', 'description' => 'Nachrichten. Felder sent_by/template_name/attachments nur bei Bedarf vorhanden.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Nachrichten-ID.'],
+                        'thread_id' => ['type' => 'integer', 'description' => 'WhatsApp-Thread-ID.'],
+                        'conversation_thread_id' => ['type' => ['integer', 'null'], 'description' => 'Pseudo-Thread-ID oder null.'],
+                        'direction' => ['type' => ['string', 'null'], 'description' => '"inbound"/"outbound".'],
+                        'body' => ['type' => ['string', 'null'], 'description' => 'Nachrichtentext.'],
+                        'message_type' => ['type' => ['string', 'null'], 'description' => 'Nachrichtentyp.'],
+                        'media_display_type' => ['type' => ['string', 'null'], 'description' => 'Anzeigetyp für Medien.'],
+                        'has_media' => ['type' => 'boolean', 'description' => 'Hat Medienanhänge?'],
+                        'status' => ['type' => ['string', 'null'], 'description' => 'Status.'],
+                        'sent_at' => ['type' => ['string', 'null'], 'description' => 'Gesendet (ISO 8601).'],
+                        'delivered_at' => ['type' => ['string', 'null'], 'description' => 'Zugestellt (ISO 8601).'],
+                        'read_at' => ['type' => ['string', 'null'], 'description' => 'Gelesen (ISO 8601).'],
+                        'created_at' => ['type' => ['string', 'null'], 'description' => 'Erstellt (ISO 8601).'],
+                        'sent_by' => ['type' => 'object', 'description' => 'Nur bei outbound mit User: {id, name}.', 'properties' => [
+                            'id' => ['type' => 'integer', 'description' => 'User-ID.'],
+                            'name' => ['type' => 'string', 'description' => 'Name oder E-Mail.'],
+                        ]],
+                        'template_name' => ['type' => 'string', 'description' => 'Nur bei Template-Nachrichten: Template-Name.'],
+                        'attachments' => ['type' => 'array', 'description' => 'Nur bei include_attachments=true: Datei-Anhänge (ContextFiles).', 'items' => ['type' => 'object']],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl zurückgegebener Nachrichten (dieser Seite).'],
+                    'pagination' => ['type' => 'object', 'description' => 'Standard-Pagination.', 'properties' => [
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit.'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl passender Datensätze.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl auf dieser Seite.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Seiten vorhanden?'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

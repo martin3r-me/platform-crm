@@ -100,6 +100,7 @@ class CreateSegmentTool implements ToolContract, ToolMetadataContract
             'category' => 'action',
             'tags' => ['crm', 'lookup', 'segment', 'create'],
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

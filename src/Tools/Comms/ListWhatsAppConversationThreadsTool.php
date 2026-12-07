@@ -158,6 +158,36 @@ class ListWhatsAppConversationThreadsTool implements ToolContract, ToolMetadataC
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Pseudo-Threads (Konversations-Threads) eines WhatsApp-Kontakts mit Pagination.',
+                'properties' => [
+                    'whatsapp_thread' => ['type' => 'object', 'description' => 'Der zugehörige WhatsApp-Kontakt/Thread.', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'WhatsApp-Thread-ID.'],
+                        'remote_phone_number' => ['type' => ['string', 'null'], 'description' => 'Telefonnummer.'],
+                    ]],
+                    'conversation_threads' => ['type' => 'array', 'description' => 'Gefundene Konversations-Threads.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Konversations-Thread-ID.'],
+                        'uuid' => ['type' => ['string', 'null'], 'description' => 'UUID.'],
+                        'label' => ['type' => ['string', 'null'], 'description' => 'Thema/Label.'],
+                        'is_active' => ['type' => 'boolean', 'description' => 'Aktiv (noch nicht beendet)?'],
+                        'started_at' => ['type' => ['string', 'null'], 'description' => 'Start (ISO 8601).'],
+                        'ended_at' => ['type' => ['string', 'null'], 'description' => 'Ende (ISO 8601) oder null wenn aktiv.'],
+                        'messages_count' => ['type' => 'integer', 'description' => 'Anzahl Nachrichten.'],
+                        'created_by' => ['type' => ['string', 'null'], 'description' => 'Name/E-Mail des Erstellers.'],
+                        'created_by_user_id' => ['type' => ['integer', 'null'], 'description' => 'Ersteller-User-ID oder null.'],
+                        'created_at' => ['type' => ['string', 'null'], 'description' => 'Erstellzeitpunkt (ISO 8601).'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl zurückgegebener Threads (dieser Seite).'],
+                    'pagination' => ['type' => 'object', 'description' => 'Standard-Pagination.', 'properties' => [
+                        'limit' => ['type' => 'integer', 'description' => 'Angewandtes Limit.'],
+                        'offset' => ['type' => 'integer', 'description' => 'Angewandter Offset.'],
+                        'total' => ['type' => 'integer', 'description' => 'Gesamtzahl passender Datensätze.'],
+                        'returned' => ['type' => 'integer', 'description' => 'Anzahl auf dieser Seite.'],
+                        'has_more' => ['type' => 'boolean', 'description' => 'Weitere Seiten vorhanden?'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

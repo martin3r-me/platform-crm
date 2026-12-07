@@ -85,6 +85,24 @@ class GetNewsletterStatsTool implements ToolContract, ToolMetadataContract
             'category' => 'read',
             'tags' => ['crm', 'newsletter', 'stats'],
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Versandstatistiken eines Newsletters inkl. berechneter Raten.',
+                'properties' => [
+                    'newsletter_id' => ['type' => 'integer', 'description' => 'Newsletter-ID.'],
+                    'name' => ['type' => ['string', 'null'], 'description' => 'Name des Newsletters.'],
+                    'status' => ['type' => ['string', 'null'], 'description' => 'Status (draft/scheduled/sending/sent/cancelled).'],
+                    'stats' => ['type' => 'object', 'description' => 'Rohe Zähler aus dem Versand (z.B. total, delivered, opened, clicked, bounced, unsubscribed). Kann leer sein.'],
+                    'rates' => ['type' => 'object', 'description' => 'Berechnete Raten als Prozent-Strings.', 'properties' => [
+                        'delivery_rate' => ['type' => 'string', 'description' => 'Zustellrate, z.B. "98.5%".'],
+                        'open_rate' => ['type' => 'string', 'description' => 'Öffnungsrate.'],
+                        'click_rate' => ['type' => 'string', 'description' => 'Klickrate.'],
+                        'bounce_rate' => ['type' => 'string', 'description' => 'Bounce-Rate.'],
+                        'unsubscribe_rate' => ['type' => 'string', 'description' => 'Abmelderate.'],
+                    ]],
+                    'sent_at' => ['type' => ['string', 'null'], 'description' => 'Versandzeitpunkt (ISO 8601) oder null.'],
+                ],
+            ],
         ];
     }
 }
